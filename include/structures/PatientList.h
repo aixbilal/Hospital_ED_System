@@ -1,3 +1,4 @@
+
 #ifndef PATIENTLIST_H
 #define PATIENTLIST_H
 
@@ -11,9 +12,8 @@ private:
         Patient data;
         Node* next;
 
-        Node(Patient patient) {
-            data = patient;
-            next = nullptr;
+        Node(Patient patient)
+            : data(patient), next(nullptr) {
         }
     };
 
