@@ -19,10 +19,14 @@ private:
 
     Node* head;
     Node* tail;
-
 public:
 
     PatientList();
+    ~PatientList();
+
+    // Prevent unsafe copying
+    PatientList(const PatientList&) = delete;
+    PatientList& operator=(const PatientList&) = delete;
 
     void insertPatient(Patient patient);
     void displayPatients();
