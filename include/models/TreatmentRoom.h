@@ -6,15 +6,18 @@ class TreatmentRoom{
     public:
         int roomID;
         bool isAvailable;
+        bool isInTreatment;
 
     TreatmentRoom()
                 :roomID(0),
-                 isAvailable(true){
+                 isAvailable(true),
+                 isInTreatment(false){
                  }
 
     TreatmentRoom(int roomID,bool isAvailable)
                 :roomID(roomID),
-                 isAvailable(isAvailable){
+                 isAvailable(isAvailable),
+                 isInTreatment(false){
                  }
 };
 

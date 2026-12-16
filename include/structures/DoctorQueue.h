@@ -33,6 +33,7 @@ public:
     void addDoctor(Doctor doctor);
     Doctor getNextDoctor() const;
     void removeNextDoctor();
+    bool removeDoctor(int doctorID);
 
     bool isEmpty() const;
     int size() const;

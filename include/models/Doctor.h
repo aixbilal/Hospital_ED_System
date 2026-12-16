@@ -8,17 +8,20 @@ class Doctor{
         int doctorID;
         std::string doctorName;
         bool isAvailable;
+        bool isInTreatment;
 
         Doctor()
             :doctorID(0),
              doctorName(""),
-             isAvailable(true){
+             isAvailable(true),
+             isInTreatment(false){
              }
 
         Doctor(int doctorID, std::string doctorName, bool isAvailable)
              :doctorID(doctorID),
               doctorName(doctorName),
-              isAvailable(isAvailable){
+              isAvailable(isAvailable),
+              isInTreatment(false){
               }
 };
 
