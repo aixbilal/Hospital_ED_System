@@ -1,4 +1,3 @@
-
 #ifndef RESOURCEMANAGER_H
 #define RESOURCEMANAGER_H
 
@@ -7,24 +6,25 @@
 #include <vector>
 
 class ResourceManager {
-
 private:
-
     DoctorQueue& doctorQueue;
+    std::vector<Doctor> registeredDoctors;
     std::vector<TreatmentRoom> treatmentRooms;
 
 public:
-
     ResourceManager(DoctorQueue& doctors);
 
-    void addTreatmentRoom(TreatmentRoom room);
+    bool addDoctor(const Doctor& doctor);
+    bool addTreatmentRoom(const TreatmentRoom& room);
+    bool setDoctorAvailability(int doctorID, bool available);
+    bool setTreatmentRoomAvailability(int roomID, bool available);
 
     bool areResourcesAvailable() const;
 
     Doctor assignDoctor();
     int assignTreatmentRoom();
 
-    void releaseDoctor(Doctor doctor);
+    void releaseDoctor(const Doctor& doctor);
     void releaseTreatmentRoom(int roomID);
 };
 

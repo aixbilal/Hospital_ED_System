@@ -1,36 +1,34 @@
-
 #ifndef PATIENTLIST_H
 #define PATIENTLIST_H
 
 #include "../models/Patient.h"
+#include <vector>
 
 class PatientList {
-
 private:
-
     struct Node {
         Patient data;
         Node* next;
 
-        Node(Patient patient)
-            : data(patient), next(nullptr) {
-        }
+        Node(const Patient& patient) : data(patient), next(nullptr) {}
     };
 
     Node* head;
     Node* tail;
-public:
 
+public:
     PatientList();
     ~PatientList();
 
-    // Prevent unsafe copying
     PatientList(const PatientList&) = delete;
     PatientList& operator=(const PatientList&) = delete;
 
-    void insertPatient(Patient patient);
-    void displayPatients();
-    bool searchPatient(int patientID);
+    void insertPatient(const Patient& patient);
+    void displayPatients() const;
+    bool searchPatient(int patientID) const;
+    bool getPatientByID(int patientID, Patient& patient) const;
+    bool updatePatient(const Patient& patient);
+    std::vector<Patient> getAllPatients() const;
 };
 
 #endif

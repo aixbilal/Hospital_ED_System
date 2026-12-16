@@ -59,6 +59,34 @@ void DoctorQueue::removeNextDoctor() {
     count--;
 }
 
+bool DoctorQueue::removeDoctor(int doctorID) {
+    Node* current = front;
+    Node* previous = nullptr;
+
+    while (current != nullptr) {
+        if (current->data.doctorID == doctorID) {
+            if (previous == nullptr) {
+                front = current->next;
+            } else {
+                previous->next = current->next;
+            }
+
+            if (rear == current) {
+                rear = previous;
+            }
+
+            delete current;
+            count--;
+            return true;
+        }
+
+        previous = current;
+        current = current->next;
+    }
+
+    return false;
+}
+
 // Check if queue is empty
 bool DoctorQueue::isEmpty() const {
     return front == nullptr;
