@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a68f0e59-8ea9-42bf-8e3e-93df13acbc94",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "E:\\UNIVERSITY PROJECTS\\Ready\\Hospital_ED_System_Final\\docs\\diagrams\\hospital-ed-patient-processing-workflow-landscape.json",
+  "output": "E:\\UNIVERSITY PROJECTS\\Ready\\Hospital_ED_System_Final\\docs\\diagrams\\hospital-ed-patient-processing-workflow-landscape.html",
+  "specification": {
+    "sha256": "422de3d9cad3fd7edd8466fd4c830383f8a47e6e7b9ffba3e5832ffc6960e9db",
+    "bytes": 11083
+  },
+  "artifact": {
+    "sha256": "843264a999c682560504a786d4fa143769aa12626afdef10033826b93cdccb6c",
+    "bytes": 957701
+  }
+}

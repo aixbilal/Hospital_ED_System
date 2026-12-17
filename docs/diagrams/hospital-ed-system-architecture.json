@@ -1,0 +1,309 @@
+{
+  "components": [
+    {
+      "label": "main.cpp",
+      "sublabel": "Console entry and menu",
+      "type": "backend",
+      "id": "main",
+      "sources": [
+        {
+          "line": 31,
+          "end_line": 47,
+          "path": "main.cpp"
+        }
+      ]
+    },
+    {
+      "label": "HospitalSystem",
+      "sublabel": "Coordinates managers and shared structures",
+      "type": "backend",
+      "id": "hospital",
+      "sources": [
+        {
+          "line": 9,
+          "end_line": 24,
+          "path": "include/modules/HospitalSystem.h"
+        },
+        {
+          "line": 7,
+          "end_line": 10,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ]
+    },
+    {
+      "label": "PatientManager",
+      "sublabel": "Registration and patient records",
+      "type": "backend",
+      "id": "patient_manager",
+      "sources": [
+        {
+          "line": 7,
+          "end_line": 19,
+          "path": "include/modules/PatientManager.h"
+        },
+        {
+          "line": 9,
+          "end_line": 19,
+          "path": "src/modules/PatientManager.cpp"
+        }
+      ]
+    },
+    {
+      "label": "TriageManager",
+      "sublabel": "Priority, waiting time, and selection",
+      "type": "backend",
+      "id": "triage_manager",
+      "sources": [
+        {
+          "line": 7,
+          "end_line": 24,
+          "path": "include/modules/TriageManager.h"
+        },
+        {
+          "line": 14,
+          "end_line": 20,
+          "path": "src/modules/TriageManager.cpp"
+        },
+        {
+          "line": 63,
+          "end_line": 82,
+          "path": "src/modules/TriageManager.cpp"
+        }
+      ]
+    },
+    {
+      "label": "ResourceManager",
+      "sublabel": "Doctor queue and room allocation",
+      "type": "backend",
+      "id": "resource_manager",
+      "sources": [
+        {
+          "line": 8,
+          "end_line": 28,
+          "path": "include/modules/ResourceManager.h"
+        },
+        {
+          "line": 77,
+          "end_line": 119,
+          "path": "src/modules/ResourceManager.cpp"
+        }
+      ]
+    },
+    {
+      "label": "PatientList",
+      "sublabel": "Singly linked list of Patient records",
+      "type": "backend",
+      "id": "patient_list",
+      "sources": [
+        {
+          "line": 7,
+          "end_line": 18,
+          "path": "include/structures/PatientList.h",
+          "label": "Singly linked nodes"
+        }
+      ]
+    },
+    {
+      "label": "MaxHeap",
+      "sublabel": "Binary max heap of waiting patients",
+      "type": "backend",
+      "id": "max_heap",
+      "sources": [
+        {
+          "line": 7,
+          "end_line": 13,
+          "path": "include/structures/MaxHeap.h",
+          "label": "Heap storage and ordering"
+        }
+      ]
+    },
+    {
+      "label": "DoctorQueue",
+      "sublabel": "Linked FIFO queue of available doctors",
+      "type": "backend",
+      "id": "doctor_queue",
+      "sources": [
+        {
+          "line": 7,
+          "end_line": 22,
+          "path": "include/structures/DoctorQueue.h",
+          "label": "Linked queue"
+        }
+      ]
+    },
+    {
+      "label": "Patient",
+      "sublabel": "Identity, severity, wait, priority, status",
+      "type": "backend",
+      "id": "patient",
+      "sources": [
+        {
+          "line": 6,
+          "end_line": 17,
+          "path": "include/models/Patient.h"
+        }
+      ]
+    },
+    {
+      "label": "Doctor",
+      "sublabel": "Identity and availability / treatment state",
+      "type": "backend",
+      "id": "doctor",
+      "sources": [
+        {
+          "line": 6,
+          "end_line": 11,
+          "path": "include/models/Doctor.h"
+        }
+      ]
+    },
+    {
+      "label": "TreatmentRoom",
+      "sublabel": "Identity and availability / treatment state",
+      "type": "backend",
+      "id": "room",
+      "sources": [
+        {
+          "line": 5,
+          "end_line": 10,
+          "path": "include/models/TreatmentRoom.h"
+        }
+      ]
+    }
+  ],
+  "diagram_type": "architecture",
+  "meta": {
+    "repository": {
+      "url": "https://github.com/aixbilal/Hospital_ED_System.git",
+      "provider": "github",
+      "revision": "1141c6722be8ef28961d53f31283f959f82be6af",
+      "link_mode": "web"
+    },
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "backend": {
+          "label": "C++ application, module, structure, or model"
+        }
+      }
+    },
+    "quality_profile": "showcase",
+    "title": "Hospital Emergency Department Patient Flow System — System Architecture",
+    "output": "hospital-ed-system-architecture.html",
+    "locale": "en"
+  },
+  "connections": [
+    {
+      "label": "creates system; routes menu actions",
+      "from": "main",
+      "to": "hospital",
+      "id": "entry-coordinates"
+    },
+    {
+      "label": "registers and displays patients",
+      "from": "hospital",
+      "to": "patient_manager",
+      "id": "hospital-patient-manager"
+    },
+    {
+      "label": "adds, refreshes, selects waiting patients",
+      "from": "hospital",
+      "to": "triage_manager",
+      "id": "hospital-triage-manager"
+    },
+    {
+      "label": "registers, checks, assigns, releases resources",
+      "from": "hospital",
+      "to": "resource_manager",
+      "id": "hospital-resource-manager"
+    },
+    {
+      "label": "manages records",
+      "from": "patient_manager",
+      "to": "patient_list",
+      "id": "patient-manager-list"
+    },
+    {
+      "label": "manages waiting priority",
+      "from": "triage_manager",
+      "to": "max_heap",
+      "id": "triage-manager-heap"
+    },
+    {
+      "label": "manages available doctors",
+      "from": "resource_manager",
+      "to": "doctor_queue",
+      "id": "resource-manager-queue"
+    },
+    {
+      "label": "stores patient records",
+      "from": "patient_list",
+      "to": "patient",
+      "id": "list-patient"
+    },
+    {
+      "label": "orders waiting patients",
+      "from": "max_heap",
+      "to": "patient",
+      "id": "heap-patient"
+    },
+    {
+      "label": "queues available doctors",
+      "from": "doctor_queue",
+      "to": "doctor",
+      "id": "queue-doctor"
+    },
+    {
+      "label": "assigns and releases",
+      "from": "resource_manager",
+      "to": "doctor",
+      "id": "resource-doctor"
+    },
+    {
+      "label": "tracks and assigns rooms",
+      "from": "resource_manager",
+      "to": "room",
+      "id": "resource-room"
+    },
+    {
+      "label": "synchronizes priority and treatment status",
+      "from": "hospital",
+      "to": "patient_list",
+      "id": "hospital-syncs-records"
+    }
+  ],
+  "layout": {
+    "mode": "auto"
+  },
+  "boundaries": [
+    {
+      "label": "Management Modules",
+      "wraps": [
+        "patient_manager",
+        "triage_manager",
+        "resource_manager"
+      ],
+      "kind": "region"
+    },
+    {
+      "label": "Custom Data Structures",
+      "wraps": [
+        "patient_list",
+        "max_heap",
+        "doctor_queue"
+      ],
+      "kind": "region"
+    },
+    {
+      "label": "Data Models",
+      "wraps": [
+        "patient",
+        "doctor",
+        "room"
+      ],
+      "kind": "region"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "repository": {
+      "url": "https://github.com/aixbilal/Hospital_ED_System.git",
+      "provider": "github",
+      "revision": "1141c6722be8ef28961d53f31283f959f82be6af",
+      "link_mode": "web"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "quality_profile": "showcase",
+    "title": "Hospital Emergency Department — Patient Processing Workflow",
+    "output": "hospital-ed-patient-processing-workflow-landscape.html",
+    "locale": "en",
+    "subtitle": "Educational priority policy; not a real clinical triage standard.",
+    "visual_preset": "editorial",
+    "feedback_links": false
+  },
+  "cards": [
+    {
+      "title": "Educational priority policy",
+      "dot": "amber",
+      "items": [
+        "This project formula is for coursework, not a real clinical triage standard.",
+        "Waiting time of 60 minutes or more: 1000 + waitingTime",
+        "Otherwise: severityLevel * 100 + waitingTime"
+      ]
+    }
+  ],
+  "diagram_type": "workflow",
+  "edges": [
+    {
+      "from": "start",
+      "to": "register",
+      "variant": "default",
+      "id": "e1"
+    },
+    {
+      "from": "register",
+      "to": "store",
+      "variant": "default",
+      "id": "e2"
+    },
+    {
+      "label": "accepted",
+      "from": "store",
+      "to": "queue",
+      "variant": "emphasis",
+      "id": "e3"
+    },
+    {
+      "from": "queue",
+      "to": "process",
+      "variant": "default",
+      "id": "e4"
+    },
+    {
+      "from": "process",
+      "to": "refresh",
+      "variant": "default",
+      "id": "e5"
+    },
+    {
+      "from": "refresh",
+      "to": "threshold",
+      "variant": "default",
+      "id": "e6"
+    },
+    {
+      "to": "override",
+      "from": "threshold",
+      "role": "branch",
+      "id": "e7",
+      "label": "≥60",
+      "variant": "emphasis"
+    },
+    {
+      "to": "normal",
+      "from": "threshold",
+      "role": "branch",
+      "id": "e8",
+      "label": "<60",
+      "variant": "default"
+    },
+    {
+      "from": "override",
+      "to": "select",
+      "variant": "default",
+      "id": "e9"
+    },
+    {
+      "from": "normal",
+      "to": "select",
+      "variant": "default",
+      "id": "e10"
+    },
+    {
+      "from": "select",
+      "to": "available",
+      "variant": "default",
+      "id": "e11"
+    },
+    {
+      "to": "waiting",
+      "from": "available",
+      "role": "branch",
+      "id": "e12",
+      "label": "No",
+      "variant": "security"
+    },
+    {
+      "to": "assign",
+      "from": "available",
+      "role": "branch",
+      "id": "e13",
+      "label": "Yes",
+      "variant": "emphasis"
+    },
+    {
+      "label": "In Treatment",
+      "from": "assign",
+      "to": "complete_action",
+      "variant": "default",
+      "id": "e14"
+    },
+    {
+      "from": "complete_action",
+      "to": "active_check",
+      "variant": "default",
+      "id": "e15"
+    },
+    {
+      "to": "release",
+      "from": "active_check",
+      "role": "branch",
+      "id": "e16",
+      "label": "Yes",
+      "variant": "emphasis"
+    },
+    {
+      "to": "keep_treating",
+      "from": "active_check",
+      "role": "branch",
+      "id": "e17",
+      "label": "No",
+      "variant": "security"
+    },
+    {
+      "from": "release",
+      "to": "next_action",
+      "variant": "default",
+      "id": "e18"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "console",
+      "label": "Console / main.cpp"
+    },
+    {
+      "id": "system",
+      "label": "HospitalSystem / PatientManager"
+    },
+    {
+      "id": "triage",
+      "label": "TriageManager / MaxHeap waiting flow"
+    },
+    {
+      "id": "policy",
+      "label": "TriageManager priority / ResourceManager"
+    }
+  ],
+  "nodes": [
+    {
+      "sources": [
+        {
+          "line": 31,
+          "end_line": 33,
+          "path": "main.cpp"
+        }
+      ],
+      "type": "backend",
+      "col": 0,
+      "lane": "console",
+      "id": "start",
+      "label": "Application starts",
+      "icon": "start"
+    },
+    {
+      "sources": [
+        {
+          "line": 79,
+          "end_line": 97,
+          "path": "main.cpp"
+        }
+      ],
+      "type": "external",
+      "col": 1,
+      "lane": "console",
+      "id": "register",
+      "label": "Register patient",
+      "icon": "person"
+    },
+    {
+      "col": 1,
+      "lane": "system",
+      "type": "backend",
+      "id": "store",
+      "label": "Store patient in PatientList",
+      "sources": [
+        {
+          "line": 28,
+          "end_line": 51,
+          "path": "src/modules/HospitalSystem.cpp"
+        },
+        {
+          "line": 9,
+          "end_line": 19,
+          "path": "src/modules/PatientManager.cpp"
+        }
+      ]
+    },
+    {
+      "col": 1,
+      "lane": "triage",
+      "type": "backend",
+      "id": "queue",
+      "label": "Add to waiting MaxHeap",
+      "sources": [
+        {
+          "line": 23,
+          "end_line": 35,
+          "path": "src/modules/TriageManager.cpp"
+        }
+      ],
+      "width": 160
+    },
+    {
+      "col": 2,
+      "lane": "console",
+      "type": "external",
+      "id": "process",
+      "label": "Process Next Patient",
+      "sources": [
+        {
+          "line": 98,
+          "end_line": 103,
+          "path": "main.cpp"
+        }
+      ]
+    },
+    {
+      "col": 2,
+      "lane": "triage",
+      "type": "backend",
+      "id": "refresh",
+      "label": "Refresh waiting times",
+      "sources": [
+        {
+          "line": 89,
+          "end_line": 103,
+          "path": "src/modules/HospitalSystem.cpp"
+        },
+        {
+          "line": 63,
+          "end_line": 82,
+          "path": "src/modules/TriageManager.cpp"
+        }
+      ]
+    },
+    {
+      "col": 2,
+      "lane": "policy",
+      "type": "backend",
+      "id": "threshold",
+      "label": "Waiting time ≥ 60 minutes?",
+      "icon": "decision",
+      "sources": [
+        {
+          "line": 8,
+          "end_line": 20,
+          "path": "src/modules/TriageManager.cpp"
+        }
+      ],
+      "yOffset": -40
+    },
+    {
+      "sources": [
+        {
+          "line": 14,
+          "end_line": 20,
+          "path": "src/modules/TriageManager.cpp"
+        }
+      ],
+      "type": "backend",
+      "col": 3,
+      "lane": "policy",
+      "id": "override",
+      "label": "60-minute override",
+      "icon": "clock",
+      "tag": "Educational; not clinical",
+      "width": 180,
+      "yOffset": -40,
+      "sublabel": "1000 + waitingTime"
+    },
+    {
+      "sources": [
+        {
+          "line": 14,
+          "end_line": 20,
+          "path": "src/modules/TriageManager.cpp"
+        }
+      ],
+      "type": "backend",
+      "col": 2,
+      "lane": "policy",
+      "id": "normal",
+      "label": "Normal priority",
+      "icon": "neutral",
+      "tag": "Educational; not clinical",
+      "width": 168,
+      "yOffset": 40,
+      "sublabel": "severityLevel * 100 + waitingTime"
+    },
+    {
+      "col": 3,
+      "lane": "policy",
+      "type": "backend",
+      "id": "select",
+      "label": "MaxHeap top priority",
+      "sources": [
+        {
+          "line": 37,
+          "end_line": 45,
+          "path": "src/modules/TriageManager.cpp"
+        },
+        {
+          "line": 105,
+          "end_line": 111,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ],
+      "width": 160,
+      "yOffset": 40
+    },
+    {
+      "col": 4,
+      "lane": "policy",
+      "type": "backend",
+      "id": "available",
+      "label": "Both resources available?",
+      "icon": "decision",
+      "sources": [
+        {
+          "line": 77,
+          "end_line": 90,
+          "path": "src/modules/ResourceManager.cpp"
+        },
+        {
+          "line": 105,
+          "end_line": 108,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ],
+      "width": 180,
+      "sublabel": "Doctor and treatment room",
+      "yOffset": -40
+    },
+    {
+      "sources": [
+        {
+          "line": 105,
+          "end_line": 108,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ],
+      "type": "backend",
+      "col": 4,
+      "lane": "policy",
+      "id": "waiting",
+      "label": "Remain waiting in MaxHeap",
+      "icon": "waiting",
+      "yOffset": 40
+    },
+    {
+      "col": 4,
+      "lane": "system",
+      "type": "backend",
+      "id": "assign",
+      "label": "Extract top patient",
+      "sources": [
+        {
+          "line": 110,
+          "end_line": 123,
+          "path": "src/modules/HospitalSystem.cpp"
+        },
+        {
+          "line": 92,
+          "end_line": 119,
+          "path": "src/modules/ResourceManager.cpp"
+        }
+      ],
+      "width": 180,
+      "sublabel": "Assign room, then FIFO DoctorQueue"
+    },
+    {
+      "col": 4,
+      "lane": "console",
+      "type": "external",
+      "id": "complete_action",
+      "label": "Complete Treatment",
+      "sources": [
+        {
+          "line": 104,
+          "end_line": 109,
+          "path": "main.cpp"
+        }
+      ]
+    },
+    {
+      "col": 5,
+      "lane": "system",
+      "type": "backend",
+      "id": "active_check",
+      "label": "Treatment assignment found?",
+      "icon": "decision",
+      "sources": [
+        {
+          "line": 130,
+          "end_line": 153,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ]
+    },
+    {
+      "sources": [
+        {
+          "line": 131,
+          "end_line": 153,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ],
+      "type": "backend",
+      "col": 5,
+      "lane": "console",
+      "id": "keep_treating",
+      "label": "No active treatment found",
+      "icon": "active"
+    },
+    {
+      "col": 5,
+      "lane": "policy",
+      "type": "backend",
+      "id": "release",
+      "label": "Release doctor and room",
+      "sources": [
+        {
+          "line": 141,
+          "end_line": 149,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ],
+      "width": 180,
+      "sublabel": "Treatment room; status Completed",
+      "yOffset": -40
+    },
+    {
+      "col": 5,
+      "lane": "policy",
+      "type": "external",
+      "id": "next_action",
+      "label": "Next waiting patient",
+      "sources": [
+        {
+          "line": 83,
+          "end_line": 128,
+          "path": "src/modules/HospitalSystem.cpp"
+        }
+      ],
+      "yOffset": 40,
+      "width": 160
+    }
+  ],
+  "schema_version": 2,
+  "mainPath": [
+    "start",
+    "register",
+    "store",
+    "queue",
+    "process",
+    "refresh",
+    "threshold",
+    "normal",
+    "select",
+    "available",
+    "assign",
+    "complete_action",
+    "active_check",
+    "release",
+    "next_action"
+  ],
+  "phases": [
+    {
+      "id": "registration",
+      "label": "1  PATIENT REGISTRATION",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "triage",
+      "label": "2  TRIAGE AND PRIORITY CALCULATION",
+      "fromCol": 2,
+      "toCol": 3
+    },
+    {
+      "id": "resources",
+      "label": "3  RESOURCE ALLOCATION",
+      "fromCol": 4,
+      "toCol": 4
+    },
+    {
+      "id": "treatment",
+      "label": "4  TREATMENT AND RESOURCE RELEASE",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ]
+}
