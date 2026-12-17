@@ -48,7 +48,7 @@ The models are lightweight in-memory records. `Patient` carries ID, arrival time
 ## 5. System Architecture
 The console entry point in `main.cpp` creates and drives `HospitalSystem`. It coordinates `PatientManager`, `TriageManager`, and `ResourceManager`, which use `PatientList`, `MaxHeap`, and `DoctorQueue` respectively. Patient records are managed in the list and waiting heap; resource models are managed through the doctor queue and room collection. The application has no database, network API, frontend, or cloud component.
 
-![System architecture diagram](diagrams/hospital-ed-system-architecture.svg)
+![System architecture diagram](../diagrams/hospital-ed-system-architecture.svg)
 
 **Figure 1.** System architecture and source-level relationships.
 
@@ -56,21 +56,21 @@ The console entry point in `main.cpp` creates and drives `HospitalSystem`. It co
 ### 6.1 PatientList — singly linked list
 `PatientList` stores every registered patient, including waiting, in-treatment, and completed records. A head and tail pointer support tail insertion; lookup and update traverse nodes by patient ID.
 
-![PatientList illustration](diagrams/report-patient-list-illustration.svg)
+![PatientList illustration](../diagrams/report-patient-list-illustration.svg)
 
 **Figure 2.** Singly linked patient nodes connected through `next` pointers.
 
 ### 6.2 MaxHeap — binary max heap
 `MaxHeap` contains only waiting patients in a vector-backed binary heap. Its comparison uses `currentPriority`; equal values prefer earlier arrival time, then smaller patient ID. Insert and extraction restore heap order.
 
-![MaxHeap illustration](diagrams/report-max-heap-illustration.svg)
+![MaxHeap illustration](../diagrams/report-max-heap-illustration.svg)
 
 **Figure 3.** Binary max heap with the current maximum at its root; heap nodes are stored in a vector.
 
 ### 6.3 DoctorQueue — linked FIFO queue
 `DoctorQueue` represents currently available doctors. Assignment removes from the front; a released or newly available doctor is added at the rear. Making a doctor unavailable removes that doctor by ID.
 
-![DoctorQueue illustration](diagrams/report-doctor-queue-illustration.svg)
+![DoctorQueue illustration](../diagrams/report-doctor-queue-illustration.svg)
 
 **Figure 4.** Available doctors are assigned from the FIFO front and re-enter at the rear when released.
 
@@ -114,7 +114,7 @@ Example: severity 3 with 45 minutes waiting scores 345 in the normal tier. Sever
 ## 9. Patient Processing Workflow
 When `processNextPatient(currentTime)` runs, the system rejects negative time and empty waiting lists, refreshes waiting-time scores, and synchronizes waiting records. It checks for both an available doctor and room before extracting the heap maximum. If either resource is missing, it returns with the patient still waiting. Otherwise, it extracts the highest-priority patient, assigns a room and doctor, marks the record `In Treatment`, and saves the active assignment. On completion, it marks the patient `Completed`, releases the doctor and room, and removes the active assignment.
 
-![Patient processing workflow](diagrams/hospital-ed-patient-processing-workflow-landscape-final.svg)
+![Patient processing workflow](../diagrams/hospital-ed-patient-processing-workflow-landscape-final.svg)
 
 **Figure 5.** Landscape workflow for registration, triage, resource allocation, treatment, and release.
 

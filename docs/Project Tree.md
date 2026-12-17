@@ -5,9 +5,21 @@ Hospital_ED_System/
 ├── .gitignore
 ├── data/                         (currently empty)
 ├── docs/
+│   ├── diagrams/
+│   │   ├── hospital-ed-system-architecture.html
+│   │   ├── hospital-ed-system-architecture.json
+│   │   ├── hospital-ed-system-architecture.svg
+│   │   ├── hospital-ed-patient-processing-workflow-landscape.html
+│   │   ├── hospital-ed-patient-processing-workflow-landscape.json
+│   │   ├── hospital-ed-patient-processing-workflow-landscape-final.svg
+│   │   ├── report-doctor-queue-illustration.svg
+│   │   ├── report-max-heap-illustration.svg
+│   │   └── report-patient-list-illustration.svg
+│   ├── reports/
+│   │   ├── Project Report.docx
+│   │   ├── Project Report.md
+│   │   └── Project Report.pdf
 │   ├── Project Overview.md
-│   ├── Project Report.md
-│   ├── Project Report.docx
 │   └── Project Tree.md
 ├── include/
 │   ├── models/
@@ -54,7 +66,7 @@ Executable files created by the build commands are local build artifacts and are
 - `include/modules/` and `src/modules/` coordinate patient registration, triage, resources, and treatment flow.
 - `main.cpp` provides the console menu and input handling.
 - `tests/` contains seven independent test programs.
-- `docs/` contains the project overview, project report, and this file tree.
+- `docs/` contains the project overview, reports, final diagrams, and this file tree.
 - `data/` exists but currently contains no files.
 - `README.md` contains build, run, and test instructions.
 - `.gitignore` excludes local build outputs from version control.

@@ -34,4 +34,4 @@ On Windows PowerShell (with MinGW g++):
 
 Each file in `tests/` is a separate program. Compile a test with the implementation source files it uses, then run the generated executable. The project report describes the coverage and limitations of each test.
 
-See `docs/Project Overview.md` and `docs/Project Report.md` for design, algorithms, complexity, test results, and known limitations.
+See [`Project Overview.md`](docs/Project%20Overview.md) and [`Project Report.md`](docs/reports/Project%20Report.md) for design, algorithms, complexity, test results, and known limitations.
